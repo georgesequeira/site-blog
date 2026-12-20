@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimating auto-scaled instance costs | George Sequeira</title>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="George Sequeira" href="../../index.xml">
+</head>
+<body>
+<header class="hd">
+<span class="sp" aria-hidden="true"></span>
+<div class="name"><a href="../../index.html">George Sequeira</a><span> / Writing</span></div>
+<details class="menu">
+<summary>Menu [M]</summary>
+<nav class="nav" aria-label="Primary">
+<a href="../../index.html"><span class="k">[1]</span><span class="t">Home</span></a>
+<a href="../../writing/index.html" aria-current="page"><span class="k">[2]</span><span class="t">Writing</span></a>
+<a href="../../about/index.html"><span class="k">[3]</span><span class="t">About</span></a>
+</nav>
+</details>
+</header>
+<main class="page post">
+<article>
+<header>
+<span class="no">No. 1</span>
+<h1>Estimating auto-scaled instance costs</h1>
+<p class="by">By George Sequeira</p>
+<time datetime="2018-01-31">January 31, 2018</time>
+</header>
+<div class="prose">
+<figure><img src="../../img/unsplash-charts.jpeg" alt="Photo by Markus Winkle" loading="lazy"><figcaption><a href="https://unsplash.com/@markuswinkler?utm_source=ghost&amp;utm_medium=referral&amp;utm_campaign=api-credit">Photo by Markus Winkle</a></figcaption></figure>
+<p>This was <a href="https://medium.com/bluecore-engineering/estimating-auto-scaled-instance-costs-9c598528f42">originally posted</a> under Bluecore Engineering’s Publication.</p>
+<h2>How can we reduce costs of running our code?</h2>
+<p>Every engineer has answered this question at some point in his/her career. My latest encounter with the question was in early 2017. After two quarters of engineering heads-down building product, it was time for us to assess the cost damage. Available at the time were daily billing reports provided by Google that we used to monitor costs and irregularities.</p>
+<figure><img src="../../img/auto-scale/img1.png" alt="No we aren’t in the cryptocurrency game, Bluecoin is a proxy so we don’t expose the dollars." loading="lazy"><figcaption>No we aren’t in the cryptocurrency game, Bluecoin is a proxy so we don’t expose the dollars.</figcaption></figure>
+<figure><img src="../../img/auto-scale/img2.png" alt="" loading="lazy"></figure>
+<p>These reports were too high-level to derive optimization insights; however, they highlighted that most of our costs were due to auto-scaled instances. At Bluecore, every squad is responsible for a set of APIs, most of which run on these auto-scaled instances. As such, we weren’t surprised to find a large portion of costs were associated with them. In order to empower squads to investigate possible optimizations, we needed cost reporting at the API level. This meant that we needed to answer:</p>
+<blockquote>
+<p>How much does it cost to run my code?</p>
+</blockquote>
+<p>In this post we’ll step through some of the concepts about AppEngine’s auto-scaled instances, why it’s difficult to calculate costs for them and how we mixed various sources of data to provide good estimates on API-level costs.</p>
+<h2>Auto-Scaled Instances</h2>
+<p>The instance is the basic building block in AppEngine. It is the underlying server receiving and handling requests. AppEngine abstracts out management — starting/stopping/scaling — of instances behind a service. A service is distinguished by what API routes it handles and has configuration for:</p>
+<p>Template for instances handling requests (e.g. 1GB memory)</p>
+<p>Parameters to scale the instances up and down (e.g. max 50 concurrent requests)</p>
+<p>For example, let’s take our event ingestion service. It handles one specific API: <strong>/api/integration/event_ingestion</strong>. This service is tuned to have low-latency (&lt;50ms) and as such we reduce the amount of concurrent connections and turn up the number of idle instances.</p>
+<p>AppEngine automatically scales this service for us so that we don’t worry about the infrastructure. The following graph shows the number of requests handled by the event ingestion service compared to the number of instances running.</p>
+<figure><img src="../../img/auto-scale/img3.png" alt="Dec 18, 2017" loading="lazy"><figcaption>Dec 18, 2017</figcaption></figure>
+<p>More importantly, the 95th percentile latency consistently stayed below 50 ms in this time period:</p>
+<figure><img src="../../img/auto-scale/img4.png" alt="Dec 18, 2017" loading="lazy"><figcaption>Dec 18, 2017</figcaption></figure>
+<h2>Cost of Instances</h2>
+<p>Google only bills for active instances and does so on a per-minute basis. An instance’s rate depends on it’s CPU/Memory capacity. For example, an F4 instance (512 MB memory 2.4 GHZ CPU) costs $0.20 per minute and an F2 instance (256 MB memory, 1.2 GHZ CPU) costs $0.10 per minute.</p>
+<figure><img src="../../img/auto-scale/img5.png" alt="" loading="lazy"></figure>
+<p>That being said, as these instances are scaled up and down throughout the day, it is difficult to say for sure how many instances are used as it depends on the traffic being handled. Revisiting the prior graph, you can imagine what that might look like:</p>
+<figure><img src="../../img/auto-scale/img6.png" alt="" loading="lazy"></figure>
+<h2>APIs and Costs</h2>
+<p>Early in Bluecore history, engineers found that many APIs shared similar instance requirements (most run fine on F4s for example). To reduce the burden of managing/deploying too many services, we grouped APIs by their operational requirements (CPU/Memory). At the start of 2017, we had 231 APIs managed by 25 services. This meant that even if we could calculate the number of billed instances per service, we would not be able to directly tie it to an API.</p>
+<p>The following is a graph of requests handled by one of our F4 services:</p>
+<p><strong>Number of Requests Handled</strong>
+<figure><img src="../../img/auto-scale/img7.png" alt="" loading="lazy"></figure></p>
+<p>This service has over 50 APIs that vary in their CPU utilization and latency profiles. We needed a way to properly attribute instance utilization.</p>
+<h2>Logs to the Rescue</h2>
+<p>In order for us to provide API-level costs, we knew we’d need to dive into the request logs to stitch together information. AppEngine’s request logs are rich with information such as:</p>
+<ul>
+<li>Service Id</li>
+<li>Response code status</li>
+<li>URL Path</li>
+<li>Referrer</li>
+<li>Latency</li>
+</ul>
+<p>At first, we thought we could simply use request times to estimate costs (the sum of all request times should be the amount of instance time spent processing the request), but that approach omitted the multi-threading feature of AppEngine (one instance can handle up to 50 requests).</p>
+<p>Using only latency also had the problem of neglecting the different rates per instance type (F4/F2/F1/etc.): we would report that a one-second request on a regular F2 was cost-equivalent to a one-second request on a beefy F4. We wanted the F4 to be reported as 2x that of the F2 to <a href="https://cloud.google.com/appengine/pricing#standard_instance_pricing">reflect the rate difference</a>. While looking in the logs for other metrics to leverage, we found “megacycle” — an integer that “corresponds to 1/1200 CPU second” (<a href="https://stackoverflow.com/questions/5213576/appengine-megacycles-to-cost">stackoverflow post</a>). After experimentation, we observed that for a one-second request, the megacycle difference between an F4 and an F2 were 2 to 1 respectively.</p>
+<p>To show this, I deployed a new API to an F2 and an F4 instance called <strong>/api/basic/demo_megacycles</strong> that prints an incrementing counter in the logs until 500 ms have passed. The endpoint simply runs the following python method:</p>
+<pre><code class="language-py">import time
+def execute(self):
+start = time.time()
+i = 0
+while time.time() — start &lt; 0.5:
+print %s’ % (i + 2)
+i = i +1
+The megacycles reported were:
+</code></pre>
+<figure><img src="../../img/auto-scale/img8.png" alt="" loading="lazy"></figure>
+<p>The megacycles line up very close to 2x different!</p>
+<p>When we investigated using megacycles as a proxy for costs, our testing across similarly behaved APIs gave us intuitive values. It’s easy to <a href="https://en.wiktionary.org/wiki/yak_shaving">spend too much time</a> finding a perfect measurement, but we found “close-enough” allowed us to start providing value to the organization faster. When you find yourself trying to measure costs, don’t be afraid to ground your costs to something that isn’t perfect. Get data that <a href="https://en.wikipedia.org/wiki/Minimum_viable_product">enables action</a> and then iterate on your measurements.</p>
+<p>Ground your cost (imperfection is okay!)
+We needed access to these logs so that we could sum megacycles by API. Therefore, <a href="https://cloud.google.com/logging/docs/export/configure_export_v2">we exported our logs to BigQuery</a>. A daily process would query BigQuery, extract megacycle and API data and send it to our analytics platform. Here is a look at the top 10 APIs in our megacycles-per-API graph:</p>
+<figure><img src="../../img/auto-scale/img9.png" alt="" loading="lazy"></figure>
+<h2>Tying it All Together</h2>
+<p>At this point, we had our daily costs for auto-scaled instances and a per-API megacycle count. In our analytics platform we then divided the daily auto-scale instance cost by the sum of accounted megacycles. With this rate, we could provide per API costs.</p>
+<figure><img src="../../img/auto-scale/img10.png" alt="" loading="lazy"></figure>
+<h2>Measure, hypothesize and validate cost optimizations.</h2>
+<p>This cost graph has been instrumental in allowing us to measure, hypothesize and validate cost optimizations. Unexpectedly, they have been useful in identifying costly bugs as well. In March 2017, we found an API had a memory management bug by using the cost dashboard. The API would sporadically eat up too much memory and force more instances to scale up more than expected.</p>
+<figure><img src="../../img/auto-scale/img11.png" alt="" loading="lazy"></figure>
+<p>With this dashboard we were able to identify the issue, hypothesize a fix and validate that solution. The per-API dashboard has increased our engineers’ understanding of their code and empowered them to manage costs respectively. In the future, we would like to add automated alerts to catch situations like the bug described earlier.</p>
+<p>If you find yourself needing to optimize your codes’ cost, you’ll need to:</p>
+<ol>
+<li>Find out what your code costs to run</li>
+<li>Ground your cost model (perfection optional)</li>
+<li>Measure, hypothesize, validate</li>
+</ol>
+</div>
+<p class="endnote">George Sequeira is a Staff Engineer at Datadog in New York.</p>
+</article>
+<a class="back" href="../index.html">All writing</a>
+</main>
+<div class="foot"><span class="copy">© 2026 George Sequeira</span></div>
+<script src="../../js/posts.js"></script>
+<script src="../../js/site.js"></script>
+</body>
+</html>
