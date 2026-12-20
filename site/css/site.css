@@ -274,7 +274,28 @@ html{scroll-behavior:smooth}
 .play.guessing .controls,.play.guessing .modes,.play.guessing .intro2,.play.guessing .plate{display:none}
 .swipe{display:none;margin:0 0 8px;font-family:var(--mono);font-size:12px;color:#555}
 /* phones: the drawing keeps a readable size and scrolls sideways; Find moves to the corner so it stops covering text */
-@media(max-width:760px){.play .controls{grid-template-columns:1fr;gap:20px}.play canvas{min-width:960px}.play .readout{text-align:left}.swipe{display:block}.findpill{left:auto;right:12px;bottom:12px;transform:none}.intro .cue{padding-right:110px}}
+@media(max-width:760px){.play .controls{grid-template-columns:1fr;gap:20px}.play canvas{min-width:0}.play .readout{text-align:left}.swipe{display:none}.findpill{left:auto;right:12px;bottom:12px;transform:none}.intro .cue{padding-right:110px}}
 .log a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .hello{display:flex;align-items:center;gap:16px}
 .me{flex:none;display:block;width:56px;height:56px;object-fit:cover}
+
+/* Phone layouts keep the full simulation and its controls in the viewport. */
+@media(max-width:760px){
+  .play .pstage{overflow:visible}
+  .play .stage-note{flex-wrap:wrap;gap:6px 16px;font-size:12px}
+  .play .stage-note span:first-child{flex:1 1 220px}
+  .play .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .play .modes button{min-height:48px;padding:6px 4px;font-size:12px;line-height:17px;overflow-wrap:anywhere}
+  .play .modes button span{display:none}
+  .play .choices button,.play .transport button{min-height:44px}
+  .play input[type=range]{height:44px;margin-top:4px}
+  .play .intro2>div{min-width:0;max-width:100%}
+  .play .readout{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px}
+  .play .readout strong{font-size:22px}
+  .play .fine>span{overflow-wrap:anywhere}
+  .play summary{min-height:44px;padding:10px 0}
+  .find input{font-size:16px}
+  .find{padding:16px;justify-content:flex-start;padding-top:max(24px,8vh);overflow-y:auto}
+  .intro{min-height:calc(100svh - 76px)}
+  .findpill{bottom:max(12px,env(safe-area-inset-bottom))}
+}
