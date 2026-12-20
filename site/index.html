@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-root="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>George Sequeira</title>
+<link rel="stylesheet" href="./css/site.css">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="George Sequeira" href="./index.xml">
+</head>
+<body>
+<header class="hd">
+<span class="sp" aria-hidden="true"></span>
+<div class="name"><a href="./index.html">George Sequeira</a></div>
+<details class="menu">
+<summary>Menu [M]</summary>
+<nav class="nav" aria-label="Primary">
+<a href="./index.html" aria-current="page"><span class="k">[1]</span><span class="t">Home</span></a>
+<a href="./writing/index.html"><span class="k">[2]</span><span class="t">Writing</span></a>
+<a href="./about/index.html"><span class="k">[3]</span><span class="t">About</span></a>
+</nav>
+</details>
+</header>
+<main class="home">
+<h1 class="sr">George Sequeira</h1>
+<section class="intro">
+<p class="sr" id="log-full"></p>
+<div class="log" id="log" aria-hidden="true"></div>
+<a class="cue" href="#simulation">Scroll for the simulation ↓</a>
+</section>
+<section class="sim play" id="simulation" aria-labelledby="sim-h">
+<h2 class="lab shelf-h" id="sim-h">The Simulation</h2>
+<div class="intro2">
+<div><p class="eyebrow" id="eyebrow">OBSERVE / CHANGE / WATCH</p><h3 id="title">A small change. A different future.</h3><p id="description">Watch requests move through a system. Change what happens next.</p></div>
+<div class="readout"><span><i class="live"></i><span id="run-state">Running</span></span><strong id="queue-value">24 / 100</strong><span>requests in queue</span></div>
+</div>
+<nav class="modes" aria-label="Views of the simulation"><button data-view="0" aria-pressed="true"><span>01</span>Living network</button><button data-view="2" aria-pressed="false"><span>02</span>Parallel worlds</button><button data-view="1" aria-pressed="false"><span>03</span>Possible futures</button></nav>
+<p class="swipe">Swipe sideways to see the whole system →</p>
+<div class="pstage"><canvas id="visual" width="1200" height="460" role="img" aria-label="Animated queue simulation: requests flow from a gateway through an api and a queue to a worker and a database that has a write limit, with a chart of queue depth and a thirty second forecast. A text summary follows the controls."></canvas></div>
+<div class="stage-note"><span id="figure-note">Solid = live history · dashed = forecast</span><span id="clock">t + 00.0 s</span></div>
+<p class="plate"><span class="lab">Fig. 1</span> <em>A queue, one worker, and the next thirty seconds.</em></p>
+<section class="controls" aria-label="Simulation controls">
+<div><span class="label">Try an intervention</span><div class="choices"><button data-mode="none" aria-pressed="true">No change</button><button data-mode="worker" aria-pressed="false">Add worker</button><button data-mode="limit" aria-pressed="false">Limit traffic</button></div><div class="transport"><button id="pause">Pause</button><button id="reset">Reset</button></div></div>
+<div><label class="range-label" for="traffic">Incoming traffic <output id="traffic-value">20 req/s</output></label><input id="traffic" type="range" min="3" max="22" value="20" step="1"><div class="status" id="effect">No intervention applied.</div></div>
+<div><label class="range-label" for="service">Capacity per worker <output id="service-value">10 req/s</output></label><input id="service" type="range" min="4" max="16" value="10" step="1"><div class="status" id="summary" role="status" aria-live="polite"></div></div>
+</section>
+<div class="fine"><span>Illustrative simulation. Not production telemetry.</span><details><summary>Model and interaction notes</summary><p>This is a deterministic fluid-queue demonstration: queue change = admitted requests minus processing capacity. One worker is present by default. Add worker doubles capacity, and with it the writes sent to the database. The database accepts 18 writes per second; above that, strain builds, and after about 40 excess writes it falls over. While it is down nothing is processed, and it stays down until the load offered to it is back under its limit. Limit traffic admits at most 80% of one worker’s capacity. Excess traffic is rejected, not queued elsewhere. The queue holds 100 requests; additional requests are counted as dropped. Forecasts assume the current settings remain constant for 30 simulated seconds. Particles illustrate traffic and do not represent individual measured requests. Reset restores the starting queue and defaults. Each view uses the same model; switching views keeps your simulation running. With reduced motion turned on, the simulation starts paused.</p></details></div>
+</section>
+<section class="shelf" aria-labelledby="arch-h">
+<h2 class="lab" id="arch-h">From the Archive</h2>
+<ul class="posts">
+<!-- posts:start -->
+<li><a href="writing/zapier-the-5b-unbundling-opportunity/index.html"><small>No. 7 · <time datetime="2022-04-11">April 11, 2022</time></small><span>Zapier: The $5B unbundling opportunity</span></a></li>
+<li><a href="writing/hire/index.html"><small>No. 6 · <time datetime="2022-01-21">January 21, 2022</time></small><span>Great teams hire &quot;High-Clarity + High-Energy&quot; people</span></a></li>
+<li><a href="writing/breaking-into-b2b-saas/index.html"><small>No. 5 · <time datetime="2021-11-18">November 18, 2021</time></small><span>Breaking Into B2B SaaS</span></a></li>
+<!-- posts:end -->
+</ul>
+<a class="more" href="writing/index.html">All writing</a>
+</section>
+</main>
+
+<script src="./js/posts.js"></script>
+<script src="./js/site.js"></script>
+<script src="./js/home.js"></script>
+<script src="./js/play.js"></script>
+</body>
+</html>

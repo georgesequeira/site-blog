@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>George Sequeira</title>
+<link>https://www.georgesequeira.com/</link>
+<description>Writing by George Sequeira</description>
+<language>en-us</language>
+<atom:link href="https://www.georgesequeira.com/index.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Zapier: The $5B unbundling opportunity</title>
+<link>https://www.georgesequeira.com/writing/zapier-the-5b-unbundling-opportunity/</link>
+<guid>https://www.georgesequeira.com/writing/zapier-the-5b-unbundling-opportunity/</guid>
+<pubDate>Mon, 11 Apr 2022 12:00:00 GMT</pubDate>
+</item>
+<item>
+<title>Great teams hire &quot;High-Clarity + High-Energy&quot; people</title>
+<link>https://www.georgesequeira.com/writing/hire/</link>
+<guid>https://www.georgesequeira.com/writing/hire/</guid>
+<pubDate>Fri, 21 Jan 2022 12:00:00 GMT</pubDate>
+</item>
+<item>
+<title>Breaking Into B2B SaaS</title>
+<link>https://www.georgesequeira.com/writing/breaking-into-b2b-saas/</link>
+<guid>https://www.georgesequeira.com/writing/breaking-into-b2b-saas/</guid>
+<pubDate>Thu, 18 Nov 2021 12:00:00 GMT</pubDate>
+</item>
+<item>
+<title>Finding Startup Ideas That Anticipate the Future</title>
+<link>https://www.georgesequeira.com/writing/finding-startup-ideas-that-anticipate-the-future/</link>
+<guid>https://www.georgesequeira.com/writing/finding-startup-ideas-that-anticipate-the-future/</guid>
+<pubDate>Mon, 25 Oct 2021 12:00:00 GMT</pubDate>
+</item>
+<item>
+<title>When building a company, learn out loud</title>
+<link>https://www.georgesequeira.com/writing/go-from-nothing-to-funding-in-9-months-learn-out-loud/</link>
+<guid>https://www.georgesequeira.com/writing/go-from-nothing-to-funding-in-9-months-learn-out-loud/</guid>
+<pubDate>Sun, 12 Sep 2021 12:00:00 GMT</pubDate>
+</item>
+<item>
+<title>On Exact Language</title>
+<link>https://www.georgesequeira.com/writing/on-exact-language/</link>
+<guid>https://www.georgesequeira.com/writing/on-exact-language/</guid>
+<pubDate>Thu, 29 Apr 2021 12:00:00 GMT</pubDate>
+</item>
+<item>
+<title>Estimating auto-scaled instance costs</title>
+<link>https://www.georgesequeira.com/writing/estimating-auto-scaled-instance-costs/</link>
+<guid>https://www.georgesequeira.com/writing/estimating-auto-scaled-instance-costs/</guid>
+<pubDate>Wed, 31 Jan 2018 12:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>

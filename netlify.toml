@@ -1,35 +1,16 @@
+# The site is plain HTML in site/. The build step turns the Markdown posts in
+# content/writing/ into pages; it needs only Node (no Hugo, no npm install).
+# The previous Hugo configuration is kept at redesign/netlify.hugo.toml.
+
 [build]
-publish = "public"
-command = "hugo --gc --minify"
+publish = "site"
+command = "node tools/build.mjs"
 
-[context.production.environment]
-HUGO_VERSION = "0.107.0"
-HUGO_ENV = "production"
-HUGO_ENABLEGITINFO = "true"
+[build.environment]
+NODE_VERSION = "22"
 
-[context.split1]
-command = "hugo --gc --minify --enableGitInfo"
-
-[context.split1.environment]
-HUGO_VERSION = "0.107.0"
-HUGO_ENV = "production"
-
-[context.deploy-preview]
-command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
-
-[context.deploy-preview.environment]
-HUGO_VERSION = "0.107.0"
-
-[context.branch-deploy]
-command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
-
-[context.branch-deploy.environment]
-HUGO_VERSION = "0.107.0"
-
-[context.next.environment]
-HUGO_ENABLEGITINFO = "true"
-
+# The old site had tag pages; send them to the list of writing.
 [[redirects]]
-from = "/npmjs/*"
-to = "/npmjs/"
-status = 200
+from = "/tags/*"
+to = "/writing/"
+status = 301
