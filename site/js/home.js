@@ -3,7 +3,7 @@
   var LINES = [
     ['now', "I'm George. Staff Engineer at Datadog, in New York. I verify software."],
     ['lately', 'Launched Bits Release this year. It follows every change from pull request to production and checks that it did what it was meant to do.', ['Bits Release', 'https://www.datadoghq.com/blog/bits-release/']],
-    ['thinking', "What we can verify is what we can hand to agents. I'm pushing on that limit."]
+    ['thinking', "What we can verify is what we can hand to agents. Let's push that limit."]
   ];
   var GAP = 14, TICK_MS = 26;
 
