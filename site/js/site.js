@@ -55,7 +55,8 @@
   }
   function href(h) { return /^https?:/.test(h) ? h : ROOT + h; }
 
-  var pill = el('button', 'findpill', 'Find [F]');
+  var TOUCH = !!(window.matchMedia && matchMedia('(hover: none)').matches);
+  var pill = el('button', 'findpill', TOUCH ? 'Find' : 'Find [F]');
   pill.type = 'button';
 
   var dlg = el('div', 'find');
@@ -75,7 +76,7 @@
   hints.appendChild(el('span', '', '[↓] [↑] to move'));
   hints.appendChild(el('span', '', '[enter] to visit'));
   panel.appendChild(qrow); panel.appendChild(res); panel.appendChild(hints);
-  var close = el('button', 'close', 'Close [esc]'); close.type = 'button';
+  var close = el('button', 'close', TOUCH ? 'Close' : 'Close [esc]'); close.type = 'button';
   dlg.appendChild(shade); dlg.appendChild(panel); dlg.appendChild(close);
 
   var sel = 0, rows = [];
@@ -112,7 +113,7 @@
   function shut() {
     if (dlg.hidden) return;
     dlg.hidden = true;
-    pill.focus();
+    if (pill.offsetParent) pill.focus();
   }
 
   pill.addEventListener('click', open);
@@ -135,6 +136,14 @@
   /* ---- menu: the <details> in the header works on its own; this adds M, arrows, Enter, 1-4, Esc and click-away ---- */
   var menu = document.querySelector('.menu');
   if (menu) {
+    /* Find also lives in the menu, which is the only way to reach it on a phone. */
+    var navEl = menu.querySelector('.nav');
+    if (navEl) {
+      var nf = el('a', 'navfind'); nf.href = '#find';
+      nf.appendChild(el('span', 'k', '[F]')); nf.appendChild(el('span', 't', 'Find'));
+      nf.addEventListener('click', function (ev) { ev.preventDefault(); menu.open = false; open(); });
+      navEl.appendChild(nf);
+    }
     var links = [].slice.call(menu.querySelectorAll('a')), msel = 0;
     var pick = function (i) {
       msel = (i + links.length) % links.length;
